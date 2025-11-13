@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Räddningstjänstsystem</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ======== Allmänt ======== */
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: #f4f6f8;
+      color: #222;
+    }
+    header {
+      background: #003366;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 1.5em;
+      letter-spacing: 1px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #003366;
+      text-align: center;
+    }
+    button {
+      background: #003366;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #0055aa;
+    }
+    select, input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+    .role-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: 30px;
+    }
+    .role-btn {
+      background: #003366;
+      color: white;
+      padding: 20px;
+      font-weight: 600;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .role-btn:hover {
+      background: #cc0000;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      color: #666;
+      margin-top: 50px;
+    }
+    .hidden {
+      display: none;
+    }
+    .card {
+      background: #f9f9f9;
+      padding: 15px;
+      margin-top: 10px;
+      border-left: 5px solid #003366;
+      border-radius: 6px;
+    }
+    .card h4 {
+      margin: 0;
+      color: #003366;
+    }
+    .nav {
+      text-align: right;
+      margin-bottom: 10px;
+    }
+    .logout {
+      background: #cc0000;
+    }
+    .logout:hover {
+      background: #e60000;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======== HEADER ======== -->
+  <header>🔷 Räddningstjänstsystem</header>
+
+  <!-- ======== STARTSIDA ======== -->
+  <div class="container" id="start">
+    <h2>Välj din roll</h2>
+    <div class="role-buttons">
+      <div class="role-btn" onclick="showPanel('sos')">🚨 SOS</div>
+      <div class="role-btn" onclick="showPanel('polis')">👮 Polis</div>
+      <div class="role-btn" onclick="showPanel('brandkar')">🔥 Brandkår</div>
+      <div class="role-btn" onclick="showPanel('ambulans')">🚑 Ambulans</div>
+      <div class="role-btn" onclick="showPanel('assistance')">🚧 Assistancekåren</div>
+      <div class="role-btn" onclick="showPanel('civil')">🚗 Civil</div>
+    </div>
+  </div>
+
+  <!-- ======== SOS PANEL ======== -->
+  <div class="container hidden" id="sos">
+    <div class="nav"><button class="logout" onclick="backHome()">⬅ Tillbaka</button></div>
+    <h2>SOS - Larmcentral</h2>
+    <label>Typ av larm</label>
+    <input type="text" placeholder="Ex: Trafikolycka, Brand...">
+    <label>Plats</label>
+    <input type="text" placeholder="Ex: E4 vid Uppsala">
+    <label>Beskrivning</label>
+    <textarea rows="3" placeholder="Kort beskrivning..."></textarea>
+    <button>📢 Skicka larm</button>
+
+    <h3>Aktiva larm</h3>
+    <div class="card">
+      <h4>🚗 Trafikolycka</h4>
+      <p>Plats: E4 Norrköping</p>
+      <p>Två bilar inblandade, brandrisk.</p>
+      <small>2025-11-13 14:32</small>
+    </div>
+  </div>
+
+  <!-- ======== MOTTAGARPANEL ======== -->
+  <div class="container hidden" id="polis">
+    <div class="nav"><button class="logout" onclick="backHome()">⬅ Tillbaka</button></div>
+    <h2>👮 Polisens Larmvy</h2>
+    <div class="card">
+      <h4>🚨 Trafikolycka - E4</h4>
+      <p>Bilbrand, två personer i fordonet.</p>
+      <button>🚔 På väg</button>
+      <button>✅ På plats</button>
+    </div>
+  </div>
+
+  <div class="container hidden" id="brandkar">
+    <div class="nav"><button class="logout" onclick="backHome()">⬅ Tillbaka</button></div>
+    <h2>🔥 Brandkårens Larmvy</h2>
+    <div class="card">
+      <h4>🔥 Brand i villa - Uppsala</h4>
+      <p>Rökutveckling från taket, inga skadade rapporterade.</p>
+      <button>🚒 På väg</button>
+      <button>✅ På plats</button>
+    </div>
+  </div>
+
+  <div class="container hidden" id="ambulans">
+    <div class="nav"><button class="logout" onclick="backHome()">⬅ Tillbaka</button></div>
+    <h2>🚑 Ambulansens Larmvy</h2>
+    <div class="card">
+      <h4>🚨 Trafikolycka - E4</h4>
+      <p>Två personer i fordonet, möjligt behov av vård.</p>
+      <button>🏥 På väg</button>
+      <button>✅ På plats</button>
+    </div>
+  </div>
+
+  <div class="container hidden" id="assistance">
+    <div class="nav"><button class="logout" onclick="backHome()">⬅ Tillbaka</button></div>
+    <h2>🚧 Assistancekåren</h2>
+    <div class="card">
+      <h4>🚗 Bärgning - E4</h4>
+      <p>Punkterad bil i vägrenen, väntar på bärgning.</p>
+      <button>🛠️ På väg</button>
+      <button>✅ Klart</button>
+    </div>
+  </div>
+
+  <!-- ======== CIVIL ======== -->
+  <div class="container hidden" id="civil">
+    <div class="nav"><button class="logout" onclick="backHome()">⬅ Tillbaka</button></div>
+    <h2>🚗 Civil rapportering</h2>
+    <label>Registreringsnummer</label>
+    <input type="text" placeholder="ABC123">
+    <label>Plats</label>
+    <input type="text" placeholder="Ex: E4 avfart 187">
+    <label>Kommentar</label>
+    <textarea rows="3" placeholder="Ex: punktering, står i vägrenen"></textarea>
+    <button>📩 Skicka rapport</button>
+
+    <h3>Tidigare rapporter</h3>
+    <div class="card">
+      <h4>ABC123</h4>
+      <p>Plats: E4 avfart 187</p>
+      <p>Kommentar: punktering, väntar på bärgning.</p>
+      <small>2025-11-13 14:40</small>
+    </div>
+  </div>
+
+  <footer>© 2025 Räddningstjänstsystem</footer>
+
+  <script>
+    function showPanel(id) {
+      document.getElementById("start").classList.add("hidden");
+      document.getElementById(id).classList.remove("hidden");
+    }
+    function backHome() {
+      document.querySelectorAll(".container").forEach(c => c.classList.add("hidden"));
+      document.getElementById("start").classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>
